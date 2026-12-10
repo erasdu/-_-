@@ -1,0 +1,51 @@
+=== 第 1 次呼叫：帶入 tools，取得模型的 tool_calls ===
+HTTP status: 200
+Assistant 第 1 輪訊息： {
+  "content": null,
+  "refusal": null,
+  "tool_calls": [
+    {
+      "id": "call-67f6693b-340e-46c2-9984-2e2082c19178",
+      "type": "function",
+      "function": {
+        "name": "http_get",
+        "arguments": "{\"url\":\"https://example.com\"}"
+      }
+    }
+  ],
+  "role": "assistant",
+  "reasoning_content": "The user wants me to use the http_get tool to check https://example.com and report the status and content summary in Traditional Chinese, briefly."
+}
+
+[程式執行工具] name=http_get, arguments={"url":"https://example.com"}
+[工具實際回傳] {"url": "https://example.com", "status_code": 200, "body_snippet": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for t"}
+
+=== 第 2 次呼叫：帶入 tool 結果，取得最終回覆 ===
+HTTP status: 200
+最終回覆： **HTTP 狀態碼：** 200（OK）
+
+**內容摘要：** 頁面標題為「Example Domain」，內容說明此網域專供文件中的範例使用，無需事先取得許可；並提醒這並非實際服務，不應依賴它進行…（內容於此截斷）。頁面為簡單的 HTML，含響應式版面設定與淺色／深色模式樣式。
+
+
+
+1.第一次 API 回應  	
+模型建議：name: http_get，arguments: {"url":"[https://example.com](https://example.com)"}（id: call-67f6693b-340e-46c2-9984-2e2082c19178，content: null）
+程式實際執行：尚未執行外部工具；收到 HTTP status: 200 與 tool_calls 建議，並將此 assistant 訊息加入對話
+
+2.工具執行
+模型建議：無
+程式實際執行：呼叫本地 http_get("[https://example.com](https://example.com)")，取得 status_code: 200 與 body_snippet（Example Domain HTML 片段）
+
+3.第二次 API 請求
+模型建議：無
+程式實際執行：帶入 role: "tool" 訊息，其 tool_call_id 與第一次的 id（call-67f6693b-340e-46c2-9984-2e2082c19178）相同，並附上工具回傳結果送出第 2 次請求
+
+4.第二次 API 回應
+模型建議：無
+程式實際執行：收到 HTTP status: 200，讀取 choices[0].message.content 並印出最終回覆（說明狀態碼 200 與 Example Domain 網頁摘要）
+
+
+
+
+
+

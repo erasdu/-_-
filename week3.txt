@@ -1,0 +1,10 @@
+=== Step 1/5：呼叫模型 ===
+HTTP status: 200
+[Step 1 執行工具] name=http_get, arguments={"url":"https://example.com"}
+[Step 1 工具回傳] {"url": "https://example.com", "status_code": 200, "body_snippet": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for t"}
+
+=== Step 2/5：呼叫模型 ===
+HTTP status: 200
+停止原因：第 2 步模型未呼叫工具，正常收斂。
+最終回覆： **HTTP 狀態碼：** 200（成功）
+**內容摘要：** 頁面標題為「Example Domain」，內容說明此網域專供文件中的範例使用，無須事先取得許可，且並非實際服務，不宜依賴它提供正式功能。
